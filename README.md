@@ -2,6 +2,8 @@
 
 《彼方的她 -Aliya-》的非官方 Windows 桌宠 Mod。让 Aliya 在桌面上提醒你有新消息，跟随剧情改变动作，也可以在游戏最小化时显示她的对话。
 
+> **AI 开发声明**：本项目由作者提出需求、提供角色参考并参与测试，主要代码由 AI 编写，默认桌宠素材由 AI 生成。桌宠在本地运行，无需连接 AI 服务。
+
 [下载测试版](https://github.com/ctrlkk/AliyaPet/releases) · [安装与卸载](docs/INSTALL.txt) · [使用与自定义](docs/README.md) · [反馈问题](https://github.com/ctrlkk/AliyaPet/issues)
 
 ![桌宠的闲聊、来讯和右键菜单](docs/art/ui-preview.png)
