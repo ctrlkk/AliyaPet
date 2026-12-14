@@ -1,0 +1,38 @@
+Aliya 桌宠 · 非官方 Mod（测试版）
+适用：Windows x64 / Steam《彼方的她 -Aliya-》 / .NET Framework 4.8
+依赖：BepInEx 5 x64，单独下载。
+
+安装
+1. 关闭游戏和桌宠。Steam 库中右键游戏 → 管理 → 浏览本地文件，找到 Aliya.exe 所在目录。
+2. 已安装 BepInEx 5 x64 的玩家可跳过此步。首次安装请从官方发布页下载
+   https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6
+   选择 BepInEx_win_x64_5.4.23.6.zip，把压缩包内的全部内容解压到 Aliya.exe 旁。
+   检查 winhttp.dll 和 doorstop_config.ini 是否与 Aliya.exe 同级。
+3. 从桌宠压缩包把 AliyaPet 和 BepInEx 两个文件夹复制到同一目录，选择合并文件夹。
+   不要把整个压缩包放进 plugins。正确的目录如下：
+
+   Aliya.exe
+   AliyaPet\AliyaPet.exe
+   AliyaPet\Pet.xaml
+   AliyaPet\dialogue.zh-CN.json
+   AliyaPet\skins\Aliya\idle.png
+   BepInEx\plugins\AliyaPet.dll
+   BepInEx\plugins\AliyaProgress.dll
+
+4. 通过 Steam 启动游戏，桌宠将自动出现。右键桌宠 → 测试通知。
+   如需桌面显示剧情文字，右键开启“同步游戏对话”。默认关闭，显示时间取决于游戏写入存档的时机。
+   单击查看最近的未读消息，双击回到游戏。按住身体拖动，按住头发左右划动摸头。
+   更多功能和换肤说明见 AliyaPet\README.md。
+
+只想试用外观？解压后直接运行 AliyaPet\AliyaPet.exe 即可。通知接管和实时状态需要上述两个插件。
+
+排查
+桌宠能单独运行但不能联动：检查 BepInEx\LogOutput.log 是否包含
+Pet notification bridge ready 和 Progress sync ready（进入剧情后出现）。
+若游戏更新后失效，反馈时请注明游戏版本、桌宠版本以及相关报错，不必上传个人存档。
+
+更新与卸载
+更新前退出游戏和桌宠，备份自己改过的文案和默认皮肤，再合并新版文件。
+卸载时退出游戏和桌宠，删除上述两个插件 DLL 和 AliyaPet 文件夹，保留其他 Mod 和加载器。
+本地选项和未送达通知位于 %LOCALAPPDATA%\AliyaPet。不要直接删除整个目录，
+其中的 SaveBackups 可能含有手动备份的存档。卸载后新通知恢复游戏原有方式。

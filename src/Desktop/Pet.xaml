@@ -1,0 +1,160 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Width="302" Height="395" WindowStyle="None" AllowsTransparency="True"
+ Background="Transparent" ShowInTaskbar="False" Topmost="True" ResizeMode="NoResize"
+ ShowActivated="False" FontFamily="Microsoft YaHei UI" Title="Aliya Pet" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style x:Key="ChatBody" TargetType="TextBlock">
+   <Setter Property="Foreground" Value="#F5F5F5"/>
+   <Setter Property="FontSize" Value="14"/>
+   <Setter Property="TextWrapping" Value="Wrap"/>
+   <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+   <Setter Property="LineHeight" Value="20"/>
+   <Setter Property="MaxHeight" Value="60"/>
+  </Style>
+  <Style x:Key="CompactBubble" TargetType="Border">
+   <Setter Property="Visibility" Value="Collapsed"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="HorizontalAlignment" Value="Center"/>
+   <Setter Property="MaxWidth" Value="236"/>
+   <Setter Property="Background" Value="#4D4D4D"/>
+   <Setter Property="CornerRadius" Value="11"/>
+   <Setter Property="Padding" Value="11,6"/>
+  </Style>
+  <Style TargetType="ToolTip">
+   <Setter Property="Foreground" Value="#EEEEEE"/>
+   <Setter Property="MaxWidth" Value="320"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ToolTip">
+      <Border Background="#303030" CornerRadius="6" Padding="12,8" BorderBrush="#505050" BorderThickness="1">
+       <TextBlock Text="{TemplateBinding Content}" TextWrapping="Wrap"/>
+      </Border>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="MenuPanel" TargetType="Border">
+   <Setter Property="Background" Value="#2D2D2D"/>
+   <Setter Property="BorderBrush" Value="#474747"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Padding" Value="5"/>
+   <Setter Property="CornerRadius" Value="8"/>
+  </Style>
+  <Style TargetType="ContextMenu">
+   <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ContextMenu">
+      <Border Style="{StaticResource MenuPanel}">
+       <StackPanel>
+        <Border Background="#444444" CornerRadius="5" Padding="11,5" Margin="0,0,0,4">
+         <DockPanel>
+          <TextBlock FontFamily="Segoe UI" FontSize="14" Foreground="#E0E0E0" Text="ALIYA"/>
+          <TextBlock FontFamily="Segoe UI" FontSize="12" Foreground="#C9C9C9" HorizontalAlignment="Right" Text="Settings"/>
+         </DockPanel>
+        </Border>
+        <ItemsPresenter/>
+       </StackPanel>
+      </Border>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="MenuItem">
+   <Setter Property="Foreground" Value="#E6E6E6"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="MenuItem">
+      <Grid>
+       <Border x:Name="Row" Background="Transparent" CornerRadius="5" Padding="10,7" MinWidth="158">
+        <DockPanel>
+         <Grid DockPanel.Dock="Right" Width="28" Margin="13,0,0,0">
+          <Path x:Name="Arrow" Data="M0,0 L4,4 0,8" Stroke="#D3D3D3" StrokeThickness="1.4" HorizontalAlignment="Right" VerticalAlignment="Center" Visibility="Collapsed"/>
+          <Border x:Name="Switch" Width="27" Height="14" CornerRadius="3" Background="#202020" Visibility="Collapsed">
+           <Border x:Name="Knob" Background="#747474" Width="11" Margin="2" CornerRadius="2" HorizontalAlignment="Left"/>
+          </Border>
+          <Ellipse x:Name="Selected" Width="7" Height="7" HorizontalAlignment="Right" Fill="#89AF83" Visibility="Collapsed"/>
+         </Grid>
+         <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+        </DockPanel>
+       </Border>
+       <Popup x:Name="PART_Popup" Placement="Right" HorizontalOffset="-2" AllowsTransparency="True" Focusable="False"
+              IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}">
+        <Border Style="{StaticResource MenuPanel}">
+         <ScrollViewer MaxHeight="460" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"/>
+         </ScrollViewer>
+        </Border>
+       </Popup>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="HasItems" Value="True"><Setter TargetName="Arrow" Property="Visibility" Value="Visible"/></Trigger>
+       <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Row" Property="Background" Value="#4D4D4D"/></Trigger>
+       <Trigger Property="IsCheckable" Value="True"><Setter TargetName="Switch" Property="Visibility" Value="Visible"/></Trigger>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+        <Setter TargetName="Knob" Property="Background" Value="#82A87C"/>
+       </Trigger>
+       <MultiTrigger>
+        <MultiTrigger.Conditions>
+         <Condition Property="IsCheckable" Value="False"/><Condition Property="IsChecked" Value="True"/>
+        </MultiTrigger.Conditions>
+        <Setter TargetName="Selected" Property="Visibility" Value="Visible"/>
+       </MultiTrigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <Grid>
+  <StackPanel VerticalAlignment="Bottom">
+    <Border Name="Aside" Style="{StaticResource CompactBubble}">
+     <TextBlock Name="AsideText" Style="{StaticResource ChatBody}"/>
+    </Border>
+    <Border Name="Bubble" Style="{StaticResource CompactBubble}">
+     <TextBlock Name="Message" Style="{StaticResource ChatBody}"/>
+    </Border>
+   <Grid Name="Pet" Width="210" Height="210" Cursor="SizeAll" ClipToBounds="False" ToolTip="按住头顶左右轻划摸头 · 拖动身体移动 · 双击打开游戏">
+    <Grid.RenderTransform><TranslateTransform x:Name="Float" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"/></Grid.RenderTransform>
+    <Canvas Name="Art" Width="140" Height="139">
+     <Canvas.Resources>
+      <LinearGradientBrush xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Key="Glass" StartPoint="0,0" EndPoint="0.8,1">
+       <GradientStop Color="#58C6D9" Offset="0"/><GradientStop Color="#303B70" Offset=".54"/><GradientStop Color="#191F40" Offset="1"/>
+      </LinearGradientBrush>
+     </Canvas.Resources>
+     <Path Data="M89,110 Q126,127 120,97" Stroke="#24304B" StrokeThickness="16" StrokeEndLineCap="Round"/>
+     <Path Data="M89,110 Q126,127 120,97" Stroke="#FAC580" StrokeThickness="10" StrokeEndLineCap="Round"/>
+     <Path Data="M47,88 Q23,108 39,116 L48,112 Q43,137 63,130 L70,124 77,130 Q97,137 92,112 L101,116 Q117,108 93,88Z" Fill="#E7F5FF" Stroke="#24304B" StrokeThickness="4" StrokeLineJoin="Round"/>
+     <Rectangle Canvas.Left="57" Canvas.Top="101" Width="26" Height="16" RadiusX="5" RadiusY="5" Fill="#334667"/>
+     <Path Data="M62,109 L71,109" Stroke="#7DEEDC" StrokeThickness="4"/>
+     <Ellipse Canvas.Left="74" Canvas.Top="107" Width="4" Height="4" Fill="#FF9F75"/>
+     <Ellipse Canvas.Left="16" Canvas.Top="6" Width="108" Height="94" Fill="#E4F3FC" Stroke="#24304B" StrokeThickness="4"/>
+     <Ellipse Canvas.Left="22" Canvas.Top="13" Width="96" Height="81" Fill="{StaticResource Glass}" Stroke="#24304B" StrokeThickness="3"/>
+     <Path Data="M35,60 L37,32 Q38,25 44,29 L59,41 Q70,38 81,41 L96,29 Q102,25 103,32 L105,60 C115,98 25,98 35,60Z" Fill="#FFDA9E" Stroke="#202D4C" StrokeThickness="3"/>
+     <Path Data="M42,48 L43,35 53,44Z M87,44 L97,35 98,48Z" Fill="#EF907D"/>
+     <Path Data="M63,42 L65,49 M75,42 L73,49" Stroke="#DD8D51" StrokeThickness="4" StrokeEndLineCap="Round"/>
+     <Ellipse Canvas.Left="48" Canvas.Top="65" Width="44" Height="20" Fill="#FFF3D7"/>
+     <Path Data="M44,69 L50,69 M90,69 L96,69" Stroke="#FE998F" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+     <Path Name="Eyes" Data="M53,58 L53,63 M87,58 L87,63" Stroke="#222945" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+     <Path Data="M64,69 Q66,75 70,69 Q74,75 76,69" Stroke="#322941" StrokeThickness="2.4"/>
+     <Path Data="M37,30 Q48,19 66,19" Stroke="White" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Opacity=".8"/>
+     <Path Data="M15,49 L15,65 M125,49 L125,65" Stroke="#6BD9DF" StrokeThickness="9" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+    </Canvas>
+    <Image Name="Skin" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,1" VerticalAlignment="Bottom"/>
+    <Ellipse Name="Dot" Width="14" Height="14" Fill="#DBA34D" Stroke="#303030" StrokeThickness="2.5" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,17,21,0" Visibility="Hidden"/>
+   </Grid>
+    <Border Name="StatusBar" HorizontalAlignment="Center" Visibility="Collapsed" CornerRadius="7"
+            Background="#282828" Padding="4" Margin="0,1,0,5">
+     <StackPanel Orientation="Horizontal">
+      <Border Background="#454545" CornerRadius="4" Padding="8,2">
+       <TextBlock Text="ALIYA" FontFamily="Segoe UI" FontSize="14" Foreground="#DDDDDD"/>
+      </Border>
+      <Path Name="Pulse" Data="M0,8 H10 L13,3 17,14 20,8 H30" Stroke="#BEBEBE" StrokeThickness="1" VerticalAlignment="Center" Margin="9,0"/>
+      <TextBlock Name="StatusText" Foreground="#E2E2E2" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+     </StackPanel>
+   </Border>
+  </StackPanel>
+ </Grid>
+</Window>
