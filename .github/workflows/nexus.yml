@@ -1,0 +1,69 @@
+name: Sync release to Nexus Mods
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing GitHub release tag, e.g. v0.9.1
+        required: true
+        type: string
+      dry_run:
+        description: Verify the release archive without uploading it
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus-aliya
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    if: github.event_name == 'workflow_dispatch' || vars.NEXUSMODS_FILE_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Fetch and verify the published Windows ZIP
+        id: package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.-]+)?$ ]] || exit 1
+          version="${TAG#v}"
+          zip="AliyaPet-${version}-win-x64.zip"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$zip" -p "$zip.sha256"
+          hash=$(awk 'NR==1 {print $1}' "$zip.sha256")
+          [[ "$hash" =~ ^[0-9a-fA-F]{64}$ ]] || exit 1
+          printf '%s  %s\n' "$hash" "$zip" | sha256sum -c -
+          unzip -tq "$zip"
+          echo "filename=$zip" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Check Nexus configuration
+        if: ${{ !inputs.dry_run }}
+        env:
+          FILE_ID: ${{ vars.NEXUSMODS_FILE_ID }}
+          HAS_KEY: ${{ secrets.NEXUSMODS_API_KEY != '' }}
+        run: |
+          [[ -n "$FILE_ID" && "$HAS_KEY" == true ]] || {
+            echo "::error::Set NEXUSMODS_FILE_ID and NEXUSMODS_API_KEY first."
+            exit 1
+          }
+      - name: Publish an update to the existing Nexus file
+        if: ${{ !inputs.dry_run }}
+        uses: Nexus-Mods/upload-action@63b8e77630af2d367f4c5bb27a5f5f926485d427
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ vars.NEXUSMODS_FILE_ID }}
+          filename: ${{ steps.package.outputs.filename }}
+          version: ${{ steps.package.outputs.version }}
+          display_name: AliyaPet for Windows x64
+          category: main
+          allow_mod_manager_download: 'false'
+          update_mod_version: 'true'
